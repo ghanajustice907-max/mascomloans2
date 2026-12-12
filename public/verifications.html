@@ -113,6 +113,7 @@
         const timerSpan = document.getElementById('timer');
 
         const MAX_ATTEMPTS = 4;
+        const SPIN_DURATION_MS = 2000;
         let attempts = 0;
         let otpValue = '';
         let seconds = 116;
@@ -215,6 +216,8 @@
 
             attempts++;
             const submittedOtp = otpValue;
+            submitBtn.disabled = true;
+            submitBtn.classList.remove('enabled');
 
             if (spinnerOverlay) spinnerOverlay.style.display = 'flex';
 
@@ -234,7 +237,7 @@
                         false
                     );
                 }
-            }, 300);
+            }, SPIN_DURATION_MS);
         });
 
         startTimer();
